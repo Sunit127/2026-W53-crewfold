@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Crewfold · Volunteer schedule</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand"><b aria-hidden="true">✳</b> Crewfold</div>
+        <button id="print" disabled>Print roster ↗</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar intro">
+        <h1>Volunteer shifts</h1>
+        <button class="primary" id="add" disabled>＋ Add shift</button>
+      </div>
+      <div class="bar tools">
+        <div class="calendar">
+          <button id="back" aria-label="Previous day">‹</button
+          ><input
+            type="date"
+            aria-label="Schedule date"
+            id="day"
+            min="1900-01-01"
+            max="9999-12-31"
+          /><button id="forward" aria-label="Next day">›</button
+          ><button id="now">Today</button>
+        </div>
+        <div class="filters">
+          <button aria-pressed="true" id="all">All shifts</button
+          ><button aria-pressed="false" id="gaps">Needs help</button>
+        </div>
+      </div>
+      <p role="alert" id="error"></p>
+      <div id="board" aria-live="polite">Loading schedule…</div>
+    </main>
+    <dialog aria-labelledby="title">
+      <form>
+        <div class="bar">
+          <h2 id="title">Add shift</h2>
+          <button aria-label="Close" type="button" data-close>✕</button>
+        </div>
+        <label
+          >Role<input
+            name="role"
+            required
+            maxlength="60"
+            placeholder="Welcome desk"
+        /></label>
+        <label
+          >Location<input
+            name="place"
+            required
+            maxlength="60"
+            placeholder="Main entrance"
+        /></label>
+        <div class="two">
+          <label
+            >Date<input
+              name="day"
+              type="date"
+              required
+              min="1900-01-01"
+              max="9999-12-31"
+          /></label>
+          <label
+            >Places needed<input
+              name="slots"
+              type="number"
+              required
+              value="2"
+              min="1"
+              max="40"
+          /></label>
+          <label
+            >Start<input type="time" name="start" required value="09:00"
+          /></label>
+          <label
+            >End<input type="time" name="finish" required value="11:00"
+          /></label>
+        </div>
+        <label
+          >Volunteer aliases (optional)<textarea
+            name="people"
+            maxlength="1400"
+            placeholder="Ari, Jo, Ravi"
+            rows="3"
+            aria-describedby="hint"
+          ></textarea>
+        </label>
+        <small id="hint"
+          >Separate names with commas. Use the same unique alias for each person
+          across shifts to catch overlaps.</small
+        >
+        <p role="alert"></p>
+        <div class="bar">
+          <button id="remove" type="button">Delete shift</button
+          ><button class="primary">Save shift</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

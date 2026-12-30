@@ -1,0 +1,19 @@
+BEGIN IMMEDIATE;
+CREATE TABLE IF NOT EXISTS shifts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL,
+  role TEXT NOT NULL,
+  place TEXT NOT NULL,
+  start TEXT NOT NULL,
+  finish TEXT NOT NULL CHECK(finish > start),
+  slots INTEGER NOT NULL CHECK(slots BETWEEN 1 AND 40)
+) STRICT;
+CREATE INDEX IF NOT EXISTS by_day ON shifts(day,start);
+CREATE TABLE IF NOT EXISTS assignments (
+  shift_id INTEGER NOT NULL REFERENCES shifts(id) ON DELETE CASCADE,
+  alias TEXT NOT NULL,
+  normalized TEXT NOT NULL,
+  PRIMARY KEY (shift_id,normalized)
+) STRICT;
+PRAGMA user_version = 1;
+COMMIT;
